@@ -121,25 +121,13 @@ async function loadMembers(){
  const list=$("memberList");list.innerHTML="";
  const snap=await db.collection("members").get(),cloud={};
  snap.forEach(d=>cloud[d.id]=d.data());
- // Prefer the approved registration over an older unregistered entry with the same name.
- const normName=v=>String(v||"").trim().toLowerCase().replace(/\s+/g," ");
- const groups={};
- snap.docs.forEach(doc=>{
-  const x=doc.data()||{},n=normName(x.name);
-  if(n&&x.deleted!==true)(groups[n]||(groups[n]=[])).push(doc);
- });
- for(const group of Object.values(groups)){
-  const approved=group.filter(doc=>String((doc.data()||{}).registrationNo||"").trim());
-  if(!approved.length)continue;
-  for(const doc of group){
-   const x=doc.data()||{};
-   if(!String(x.registrationNo||"").trim()){
-    await db.collection("members").doc(doc.id).set({deleted:true,replacedBy:approved[0].id,replacedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
-    x.deleted=true;cloud[doc.id]=x;
-   }
-  }
+ // Do not mutate Firestore while loading the member list. Keep legacy records intact.
+ let approvedSnap={docs:[]};
+ try{
+  approvedSnap=await db.collection("approvedMemberKeys").get();
+ }catch(error){
+  console.warn("Could not read approvedMemberKeys; showing public member records:",error);
  }
- const approvedSnap=await db.collection("approvedMemberKeys").get();
  // Preserve approval records. If an approved member document is missing, rebuild
  // its public directory entry from the saved approval receipt instead of deleting the approval.
  for(const approvedDoc of approvedSnap.docs){
@@ -348,5 +336,18 @@ async function loadTenderAdmin(){
  });
 }
 
-async function loadAll(){await repairApprovedMemberPhotos();await Promise.all([loadMembers(),loadNotices(),loadMedia(),loadSettings(),loadMemberApplications(),loadMemberRegistrationAdmin(),loadTenderAdmin()])}
+async function loadAll(){
+ const jobs=[
+  ["সদস্য তালিকা",loadMembers],
+  ["নোটিশ",loadNotices],
+  ["মিডিয়া",loadMedia],
+  ["সেটিংস",loadSettings],
+  ["সদস্য আবেদন",loadMemberApplications],
+  ["সদস্য রেজিস্ট্রেশন",loadMemberRegistrationAdmin],
+  ["দরপত্র",loadTenderAdmin]
+ ];
+ try{await repairApprovedMemberPhotos()}catch(error){console.warn("Photo repair skipped; continuing admin load:",error)}
+ const results=await Promise.allSettled(jobs.map(([,run])=>run()));
+ results.forEach((result,index)=>{if(result.status==="rejected")console.error(jobs[index][0]+" লোড হয়নি:",result.reason)});
+}
 </script></body></html>
