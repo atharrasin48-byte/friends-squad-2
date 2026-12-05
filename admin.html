@@ -140,17 +140,19 @@ async function loadMembers(){
   }
  }
  const approvedSnap=await db.collection("approvedMemberKeys").get();
- // Remove legacy approval locks whose linked member is already deleted or missing.
- const staleApprovedKeys=approvedSnap.docs.filter(ad=>{
-  const rec=ad.data()||{};
-  if(!rec.memberId)return false;
-  const linked=cloud[rec.memberId];
-  return !linked || linked.deleted===true;
- });
- if(staleApprovedKeys.length){
-  const cleanup=db.batch();
-  staleApprovedKeys.forEach(ad=>cleanup.delete(ad.ref));
-  await cleanup.commit();
+ // Preserve approval records. If an approved member document is missing, rebuild
+ // its public directory entry from the saved approval receipt instead of deleting the approval.
+ for(const approvedDoc of approvedSnap.docs){
+  const record=approvedDoc.data()||{},receipt=record.receiptData||{};
+  if(!record.memberId||cloud[record.memberId]||!receipt.name)continue;
+  const restored={
+   id:record.memberId,name:receipt.name,image:receipt.imageUrl||"",
+   role:"Member",bio:"",registrationNo:String(record.registrationNo||""),
+   age:receipt.age||"",className:receipt.className||"",teamName:receipt.teamName||"",
+   approvedAt:record.approvedAt||firebase.firestore.FieldValue.serverTimestamp()
+  };
+  await db.collection("members").doc(record.memberId).set(restored,{merge:true});
+  cloud[record.memberId]=restored;
  }
  const privateByMember={};
  for(const approvedDoc of approvedSnap.docs){
