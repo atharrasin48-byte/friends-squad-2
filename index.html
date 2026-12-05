@@ -338,8 +338,7 @@ section .section-title h2:after{content:"";display:block;width:42%;height:2px;ma
         const dateText=validDate?new Intl.DateTimeFormat(currentLanguage==="bn"?"bn-BD":"en-GB",{day:"2-digit",month:"short",year:"numeric",timeZone:"Asia/Dhaka"}).format(stamp):(currentLanguage==="bn"?"তারিখ নেই":"Date unavailable");
         const day=validDate?new Intl.DateTimeFormat(currentLanguage==="bn"?"bn-BD":"en-GB",{day:"2-digit",timeZone:"Asia/Dhaka"}).format(stamp):"—";
         const month=validDate?new Intl.DateTimeFormat(currentLanguage==="bn"?"bn-BD":"en-GB",{month:"short",timeZone:"Asia/Dhaka"}).format(stamp):"";
-        const summary=String(n.body||"").trim(), shortText=summary.length>135?summary.slice(0,135).trim()+"…":summary;
-        el.innerHTML='<div class="notice-date-box"><strong>'+esc(day)+'</strong><span>'+esc(month)+'</span></div><div class="notice-copy"><small>'+esc(dateText)+'</small><h3>'+esc(n.subject||n.title||"Notice")+'</h3><p>'+esc(shortText)+'</p></div><button type="button" class="notice-open-btn" aria-label="Read full notice">→</button>';
+        el.innerHTML='<div class="notice-date-box"><strong>'+esc(day)+'</strong><span>'+esc(month)+'</span></div><div class="notice-copy"><small>'+esc(dateText)+'</small><h3>'+esc(n.subject||n.title||"Notice")+'</h3></div><button type="button" class="notice-open-btn" aria-label="Read full notice">→</button>';
         el.querySelector(".notice-open-btn").addEventListener("click",()=>openNotice(n,dateText)); list.appendChild(el);
       });
       if(snap.size) document.getElementById("noticesSection").style.display="";
