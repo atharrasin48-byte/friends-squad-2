@@ -1,0 +1,25 @@
+/* Friends Squad 2.0 — ICT / Futuristic theme */
+:root{color-scheme:dark;--fs-bg:#061326;--fs-panel:#0b2038;--fs-panel2:#102b49;--fs-cyan:#20e6e0;--fs-teal:#00c9ad;--fs-blue:#168cff;--fs-text:#eaf7ff;--fs-muted:#9eb8ce;--fs-line:rgba(58,218,235,.24)}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 15% 0%,rgba(0,139,255,.20),transparent 38%),radial-gradient(ellipse at 90% 12%,rgba(0,220,190,.13),transparent 34%),linear-gradient(145deg,#041020 0%,#071b32 52%,#061326 100%)!important;color:var(--fs-text)!important}
+nav,.top,.brand{background:rgba(4,17,34,.88)!important;border-color:var(--fs-line)!important;backdrop-filter:blur(16px)}
+nav{box-shadow:0 8px 32px rgba(0,0,0,.24)}
+a{color:var(--fs-cyan)}
+h1,h2,h3,.section-title{color:#e9fbff}
+.logo,.brand{color:#f3fcff}
+.card,.panel,.paper,.preview-box,.live-clock-card,.visitor-stat,.modal,.game-panel,.online-card,.editor-card{background:linear-gradient(145deg,rgba(14,43,70,.96),rgba(7,26,48,.96))!important;border:1px solid var(--fs-line)!important;border-radius:18px!important;box-shadow:0 12px 32px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.035)}
+button,.action,.primary,.save-editor{background:linear-gradient(110deg,#00bfa9,#087fe8)!important;color:#031726!important;border:1px solid rgba(73,245,235,.5)!important;border-radius:12px!important;font-weight:800!important;box-shadow:0 5px 18px rgba(0,190,190,.16)}
+button:hover,.action:hover,.primary:hover{filter:brightness(1.12);transform:translateY(-1px)}
+input,textarea,select{background:#06182c!important;color:#eafaff!important;border:1px solid rgba(58,218,235,.30)!important;border-radius:11px!important}
+input:focus,textarea:focus,select:focus{outline:2px solid rgba(32,230,224,.45)!important;border-color:var(--fs-cyan)!important}
+.member-row,.media-row,.visitor-stats,.search-controls,.tabs,.editor-tabs{border-color:var(--fs-line)!important}
+.member-row,.media-row{background:rgba(10,34,57,.45);border-radius:13px;padding:12px}
+img{border-color:rgba(32,230,224,.28)}
+.status,.note,.hint,.muted,.visitor-stats-note{color:var(--fs-muted)!important}
+.tag,.badge,.editor-tab.active,.tab.active,.selected{background:rgba(0,204,190,.16)!important;color:#75fff0!important;border:1px solid rgba(32,230,224,.32)!important;border-radius:999px}
+.modal-backdrop{background:rgba(1,8,18,.78)!important;backdrop-filter:blur(7px)}
+table{border-color:var(--fs-line)!important}
+th{background:#0c2b47!important;color:#8ff9ef}
+td{border-color:var(--fs-line)!important}
+hr{border-color:var(--fs-line)!important}
+@media(max-width:700px){nav{padding:14px!important} .card,.panel{border-radius:15px!important}}
