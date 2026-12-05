@@ -70,7 +70,55 @@ section .section-title h2:after{content:"";display:block;width:42%;height:2px;ma
 #about .card:hover,#contact>.card:hover,.member:hover,.notice-card:hover,.media-card:hover{border-color:rgba(32,230,224,.38)!important;box-shadow:0 12px 30px rgba(0,180,210,.09),0 8px 24px rgba(0,0,0,.18)}
 .member img{box-shadow:0 0 0 1px rgba(32,230,224,.10)}
 </style>
-<link rel="stylesheet" href="tech-theme.css?v=1"></head>
+<link rel="stylesheet" href="tech-theme.css?v=1">
+<style id="reference-layout-organization">
+/* Homepage layout organization inspired by the reference site's clear content/sidebar structure.
+   Existing Friends Squad 2.0 colors, components, text, and functionality remain unchanged. */
+@media (min-width: 960px) {
+  body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.75fr) minmax(280px, .8fr);
+    grid-template-areas:
+      "nav nav"
+      "search search"
+      "about clock"
+      "members notices"
+      "media notices"
+      "contact contact"
+      "visitors visitors"
+      "footer footer";
+    align-items: start;
+    column-gap: clamp(18px, 2.4vw, 34px);
+  }
+  body > nav { grid-area: nav; width: 100%; }
+  body > .member-search-top { grid-area: search; width: 100%; max-width: 1150px; justify-self: center; }
+  body > #about { grid-area: about; }
+  body > .live-datetime { grid-area: clock; width: 100%; max-width: none; margin: 0; padding: 48px 7% 20px; }
+  body > #members { grid-area: members; }
+  body > #noticesSection { grid-area: notices; width: 100%; max-width: none; align-self: start; }
+  body > #noticesSection[style*="display: none"] { display: none !important; }
+  body > #mediaSection { grid-area: media; }
+  body > #contact { grid-area: contact; }
+  body > .visitor-stats { grid-area: visitors; width: 100%; }
+  body > footer { grid-area: footer; width: 100%; }
+  body > #about, body > #members, body > #mediaSection, body > #contact {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+  body > #noticesSection .notice-list { gap: 12px; }
+  body > #noticesSection .notice-card { padding: 16px; }
+  body > #members .members { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body > #members .member img { height: 190px; }
+}
+@media (max-width: 959px) {
+  body { display: block; }
+}
+@media (max-width: 600px) {
+  body > #members .members { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+</style>
+</head>
 <body>
 
 <nav><div class="logo"><img src="ChatGPT%20Image%20Oct%2015%2C%202026%2C%2007_27_51%20PM.png" alt="Friends Squad 2.0 Logo" style="width:42px;height:42px;object-fit:contain;vertical-align:middle;margin-right:8px;border-radius:50%;"><span>Friends Squad 2.0</span></div><div class="nav-right"><div class="nav-links"><a href="#about" data-i18n="navAbout">About</a><a href="#members" data-i18n="navFriends">Friends</a><a href="#contact" data-i18n="navContact">Contact</a><a href="./games.html">Games 🎮</a><a href="./registration.html" data-i18n="navRegistration">Registration</a><a href="./admin.html" data-i18n="navAdmin">Admin Login</a></div><div class="language-switch" aria-label="Choose language"><button type="button" id="langBn" aria-pressed="false">বাংলা</button><span>|</span><button type="button" id="langEn" aria-pressed="true">English</button></div><a class="profile-icon" href="./profile.html" aria-label="Open personal account" title="Personal Account">👤</a></div></nav>
