@@ -118,7 +118,16 @@ section .section-title h2:after{content:"";display:block;width:42%;height:2px;ma
   body > #members .members { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 </style>
-</head>
+<style id="notice-member-editorial-layout">
+.notice-list{gap:0!important;overflow:hidden;border-radius:22px;background:#fff;color:#1b2438;border:1px solid #dce5f2;box-shadow:0 12px 30px #0002}
+.notice-card{display:grid;grid-template-columns:76px minmax(0,1fr) 48px;align-items:center;gap:16px;background:#fff!important;color:#182235!important;border:0!important;border-bottom:1px solid #e3e8ef!important;border-radius:0!important;padding:18px 20px!important}.notice-card:last-child{border-bottom:0!important}
+.notice-date-box{min-height:76px;border:1px solid #dce5ef;border-radius:13px;background:#f5f8fc;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#527dbd}.notice-date-box strong{font-size:27px;line-height:1.1}.notice-date-box span{font-size:13px;font-weight:700;text-transform:uppercase}
+.notice-copy{min-width:0}.notice-copy small{color:#718096;font-size:11px;font-weight:700}.notice-copy h3{color:#1d2c48!important;margin:3px 0 5px;font-size:18px}.notice-copy p{color:#526174!important;margin:0;font-size:14px;line-height:1.5}
+.notice-open-btn{width:46px;height:46px;border:0;border-radius:50%;background:#5d82c7;color:#fff;font-size:25px;cursor:pointer;box-shadow:0 4px 12px #527dbd33}
+.notice-detail-modal{background:#fff;color:#1b2438;border-color:#dce5ef}.notice-detail-modal h2{color:#1d2c48!important;margin:8px 0 16px}.notice-detail-modal #noticeDetailBody{white-space:pre-wrap;line-height:1.8;color:#39475a}.notice-detail-date{color:#5d82c7;font-weight:700;font-size:13px}
+.member{padding:0 0 18px!important;overflow:hidden;text-align:center;background:linear-gradient(180deg,#142341 0 105px,#ffffff 105px 100%)!important;color:#1c2739;border:1px solid #dce5ef!important;box-shadow:0 8px 22px #0002}.member-photo-wrap{padding-top:32px}.member img{width:132px!important;height:145px!important;object-fit:cover;border:5px solid #fff!important;border-radius:20px!important;box-shadow:0 5px 18px #0002!important}.member h3{color:#1d2c48!important;margin:13px 10px 2px!important;font-size:18px}.member p{color:#66758b!important;margin:0 10px 13px}.member-details-btn{border:0;border-radius:28px;padding:10px 19px;background:#5d82c7;color:white;font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 4px 12px #527dbd33}
+@media(max-width:600px){.notice-card{grid-template-columns:66px minmax(0,1fr) 40px;gap:11px;padding:14px 12px!important}.notice-date-box{min-height:68px}.notice-date-box strong{font-size:23px}.notice-copy h3{font-size:16px}.notice-copy p{font-size:13px}.notice-open-btn{width:39px;height:39px}.member img{width:112px!important;height:125px!important}}
+</style></head>
 <body>
 
 <nav><div class="logo"><img src="ChatGPT%20Image%20Oct%2015%2C%202026%2C%2007_27_51%20PM.png" alt="Friends Squad 2.0 Logo" style="width:42px;height:42px;object-fit:contain;vertical-align:middle;margin-right:8px;border-radius:50%;"><span>Friends Squad 2.0</span></div><div class="nav-right"><div class="nav-links"><a href="#about" data-i18n="navAbout">About</a><a href="#members" data-i18n="navFriends">Friends</a><a href="#contact" data-i18n="navContact">Contact</a><a href="./games.html">Games 🎮</a><a href="./registration.html" data-i18n="navRegistration">Registration</a><a href="./admin.html" data-i18n="navAdmin">Admin Login</a></div><div class="language-switch" aria-label="Choose language"><button type="button" id="langBn" aria-pressed="false">বাংলা</button><span>|</span><button type="button" id="langEn" aria-pressed="true">English</button></div><a class="profile-icon" href="./profile.html" aria-label="Open personal account" title="Personal Account">👤</a></div></nav>
@@ -155,6 +164,7 @@ section .section-title h2:after{content:"";display:block;width:42%;height:2px;ma
     <h2 id="modalName"></h2><p id="modalRole"></p><div id="modalBio"></div>
   </div>
 </div>
+<div class="modal-backdrop" id="noticeModal" aria-hidden="true"><div class="modal notice-detail-modal"><button class="close" id="noticeModalClose" aria-label="Close">×</button><div class="notice-detail-date" id="noticeDetailDate"></div><h2 id="noticeDetailTitle"></h2><div id="noticeDetailBody"></div></div></div>
 <section class="visitor-stats" aria-label="Website visitor statistics"><div class="visitor-stat"><strong id="todayVisitorCount">—</strong><span data-i18n="visitorsToday">VISITORS TODAY</span></div><div class="visitor-stat"><strong id="totalVisitorCount">—</strong><span data-i18n="totalVisitors">TOTAL VISITORS</span></div><p class="visitor-stats-note" data-i18n="visitorNote">Unique browser visits</p></section>
 <footer data-i18n="footerText">© 2026 Friends Squad 2.0 — Made with friendship and good vibes.</footer>
 
@@ -197,7 +207,7 @@ section .section-title h2:after{content:"";display:block;width:42%;height:2px;ma
     document.getElementById("modalName").textContent=m.name||"";
     const registration=m.registrationNo?((currentLanguage==="bn"?"রেজিস্ট্রেশন নম্বর: ":"Registration No: ")+m.registrationNo):"";
     document.getElementById("modalRole").textContent=[m.role||"",registration].filter(Boolean).join(" · ");
-    const details=[m.age?(currentLanguage==="bn"?"বয়স: ":"Age: ")+m.age:"",m.teamName?(currentLanguage==="bn"?"দলের নাম: ":"Team: ")+m.teamName:"",m.className?(currentLanguage==="bn"?"শ্রেণি: ":"Class: ")+m.className:"",m.bio||""].filter(Boolean).join("\n");
+    const details=[m.age?(currentLanguage==="bn"?"বয়স: ":"Age: ")+m.age:"",m.teamName?(currentLanguage==="bn"?"দলের নাম: ":"Team: ")+m.teamName:"",m.className?(currentLanguage==="bn"?"শ্রেণি: ":"Class: ")+m.className:"",m.address?(currentLanguage==="bn"?"ঠিকানা: ":"Address: ")+m.address:"",m.bio||""].filter(Boolean).join("\n");
     document.getElementById("modalBio").innerHTML=details?esc(details).replace(/\n/g,"<br>"):translations[currentLanguage].noDetails;
     modal.classList.add("open"); modal.setAttribute("aria-hidden","false");
   }
@@ -227,11 +237,20 @@ section .section-title h2:after{content:"";display:block;width:42%;height:2px;ma
     grid.innerHTML="";
     list.forEach(m=>{
       const a=document.createElement("article"); a.className="member";
-      a.innerHTML='<img src="'+esc(m.image||m.imageUrl||m.photoUrl||"")+'" alt="'+esc(m.name)+'"><h3>'+esc(m.name)+'</h3><p>'+esc(m.role||(currentLanguage==="bn"?"স্কোয়াড সদস্য":"Squad Member"))+'</p>';
-      a.addEventListener("click",()=>openMember(m)); grid.appendChild(a);
+      a.innerHTML='<div class="member-photo-wrap"><img src="'+esc(m.image||m.imageUrl||m.photoUrl||"")+'" alt="'+esc(m.name)+'"></div><h3>'+esc(m.name)+'</h3><p>'+esc(m.role||(currentLanguage==="bn"?"স্কোয়াড সদস্য":"Squad Member"))+'</p><button type="button" class="member-details-btn">'+(currentLanguage==="bn"?"সম্পূর্ণ বিস্তারিত":"Read Full Details")+' <span aria-hidden="true">→</span></button>';
+      a.querySelector(".member-details-btn").addEventListener("click",()=>openMember(m)); grid.appendChild(a);
     });
   }
 
+  const noticeModal=document.getElementById("noticeModal");
+  function openNotice(n,dateText){
+    document.getElementById("noticeDetailDate").textContent=dateText||"";
+    document.getElementById("noticeDetailTitle").textContent=n.title||"Notice";
+    document.getElementById("noticeDetailBody").textContent=n.body||"";
+    noticeModal.classList.add("open");noticeModal.setAttribute("aria-hidden","false");
+  }
+  document.getElementById("noticeModalClose").addEventListener("click",()=>{noticeModal.classList.remove("open");noticeModal.setAttribute("aria-hidden","true");});
+  noticeModal.addEventListener("click",e=>{if(e.target===noticeModal){noticeModal.classList.remove("open");noticeModal.setAttribute("aria-hidden","true");}});
   let memberSearchRequest=0;
   const searchMessage=document.getElementById("memberSearchMessage");
   function showSearchMessage(message){
@@ -312,7 +331,17 @@ section .section-title h2:after{content:"";display:block;width:42%;height:2px;ma
     try{
       const snap=await db.collection("notices").orderBy("createdAt","desc").limit(20).get();
       const list=document.getElementById("noticeList"); list.innerHTML="";
-      snap.forEach(d=>{const n=d.data(); const el=document.createElement("div"); el.className="notice-card"; el.innerHTML='<h3>'+esc(n.title||"Notice")+'</h3><p>'+esc(n.body||"").replace(/\n/g,"<br>")+'</p>'; list.appendChild(el);});
+      snap.forEach(d=>{
+        const n=d.data(), el=document.createElement("article"); el.className="notice-card";
+        const stamp=n.createdAt&&typeof n.createdAt.toDate==="function"?n.createdAt.toDate():n.createdAt&&n.createdAt.seconds?new Date(n.createdAt.seconds*1000):n.createdAt?new Date(n.createdAt):null;
+        const validDate=stamp&&!isNaN(stamp.getTime());
+        const dateText=validDate?new Intl.DateTimeFormat(currentLanguage==="bn"?"bn-BD":"en-GB",{day:"2-digit",month:"short",year:"numeric",timeZone:"Asia/Dhaka"}).format(stamp):(currentLanguage==="bn"?"তারিখ নেই":"Date unavailable");
+        const day=validDate?new Intl.DateTimeFormat(currentLanguage==="bn"?"bn-BD":"en-GB",{day:"2-digit",timeZone:"Asia/Dhaka"}).format(stamp):"—";
+        const month=validDate?new Intl.DateTimeFormat(currentLanguage==="bn"?"bn-BD":"en-GB",{month:"short",timeZone:"Asia/Dhaka"}).format(stamp):"";
+        const summary=String(n.body||"").trim(), shortText=summary.length>135?summary.slice(0,135).trim()+"…":summary;
+        el.innerHTML='<div class="notice-date-box"><strong>'+esc(day)+'</strong><span>'+esc(month)+'</span></div><div class="notice-copy"><small>'+esc(dateText)+'</small><h3>'+esc(n.title||"Notice")+'</h3><p>'+esc(shortText)+'</p></div><button type="button" class="notice-open-btn" aria-label="Read full notice">→</button>';
+        el.querySelector(".notice-open-btn").addEventListener("click",()=>openNotice(n,dateText)); list.appendChild(el);
+      });
       if(snap.size) document.getElementById("noticesSection").style.display="";
     }catch(e){}
     try{
