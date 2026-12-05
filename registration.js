@@ -126,47 +126,31 @@ function addTenderReceiptDownload(form, data) {
   const e = escapeReceipt;
   const html = `<!doctype html>
 <html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tender Registration Receipt</title>
+<title>দরপত্র রেজিস্ট্রেশন রসিদ</title>
 <style>
 *{box-sizing:border-box}body{margin:0;padding:22px;background:#fff;color:#111;font-family:Arial,"Noto Sans Bengali",sans-serif}
 .paper{max-width:760px;margin:0 auto;padding:28px;border:1px solid #999;background:#fff}
-.heading{text-align:center;border-bottom:1px solid #222;padding-bottom:14px}
-.heading h1{font-size:21px;margin:0 0 5px;font-weight:700;letter-spacing:.3px}
-.heading p{font-size:14px;margin:0}.heading h2{font-size:18px;margin:12px 0 0;font-weight:600}
-.intro{font-size:13px;margin:16px 0;text-align:center}
-.details{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:18px;align-items:start}
-table{width:100%;border-collapse:collapse;font-size:14px}
-td{border:1px solid #777;padding:9px 10px;vertical-align:top;overflow-wrap:anywhere}
-td:first-child{width:40%;font-weight:600}
-.photo{width:130px;height:155px;border:1px solid #777;display:flex;align-items:center;justify-content:center;color:#555;font-size:12px;text-align:center;overflow:hidden}
-.photo img{width:100%;height:100%;object-fit:cover}
-.reference{margin-top:16px;font-size:13px;padding:11px;border:1px solid #777}
-.reference strong{font-family:monospace;overflow-wrap:anywhere}
-.note{font-size:12px;margin-top:16px;line-height:1.5}
-.sign{display:flex;justify-content:space-between;gap:20px;margin-top:34px;font-size:12px}
-.sign div{width:42%;border-top:1px solid #777;padding-top:8px;text-align:center}
-.footer{border-top:1px solid #777;margin-top:20px;padding-top:9px;text-align:center;font-size:11px}
+.heading{text-align:center;border-bottom:1px solid #222;padding-bottom:14px}.heading h1{font-size:21px;margin:0 0 5px;font-weight:700}.heading h2{font-size:18px;margin:12px 0 0;font-weight:600}
+.intro{font-size:13px;margin:16px 0;text-align:center}.details{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:18px;align-items:start}
+table{width:100%;border-collapse:collapse;font-size:14px}td{border:1px solid #777;padding:9px 10px;vertical-align:top;overflow-wrap:anywhere}td:first-child{width:40%;font-weight:600}
+.photo{width:130px;height:155px;border:1px solid #777;display:flex;align-items:center;justify-content:center;color:#555;font-size:12px;text-align:center;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}
+.reference{margin-top:16px;font-size:14px;padding:11px;border:1px solid #777}.reference strong{font-family:monospace;font-size:18px}
+.note{font-size:12px;margin-top:16px;line-height:1.5}.sign{display:flex;justify-content:space-between;gap:20px;margin-top:34px;font-size:12px}.sign div{width:42%;border-top:1px solid #777;padding-top:8px;text-align:center}
 button{display:block;margin:18px auto 0;padding:10px 18px;border:1px solid #333;background:#fff;color:#111;font-weight:600}
-@media(max-width:520px){body{padding:8px}.paper{padding:12px}.details{grid-template-columns:minmax(0,1fr) 95px;gap:8px}.photo{width:95px;height:120px}td{padding:7px 6px;font-size:12px}.heading h1{font-size:18px}}
+@media(max-width:520px){body{padding:8px}.paper{padding:12px}.details{grid-template-columns:minmax(0,1fr) 95px;gap:8px}.photo{width:95px;height:120px}td{padding:7px 6px;font-size:12px}}
 @media print{body{padding:0}.paper{max-width:none;border:0;padding:12mm}button{display:none}}
 </style></head><body><main class="paper">
-<header class="heading"><h1>FRIENDS SQUAD 2.0</h1><p>THE PRO BOYS CYCLING GANG</p><h2>দরপত্র রেজিস্ট্রেশন রসিদ</h2></header>
+<header class="heading"><h1>দ্য প্রো বয়েজ সাইক্লিং গ্যাং</h1><h2>দরপত্র রেজিস্ট্রেশন রসিদ</h2></header>
 <p class="intro">দরপত্র রেজিস্ট্রেশনের জন্য আপনার জমা দেওয়া তথ্যসমূহ নিচে উল্লেখ করা হলো।</p>
 <section class="details"><table>
-<tr><td>দরপত্রের ক্রমিক নং</td><td>${e(data.serial)}</td></tr>
-<tr><td>গ্রাহকের নাম</td><td>${e(data.name)}</td></tr>
-<tr><td>ঠিকানা</td><td>${e(data.address)}</td></tr>
-<tr><td>পত্র সংগ্রহের তারিখ</td><td>${e(data.collectionDate)}</td></tr>
-<tr><td>পত্র জমার তারিখ</td><td>${e(data.submissionDate)}</td></tr>
-<tr><td>আমি কোন স্থানটি নিতে ইচ্ছুক</td><td>${e(data.place)}</td></tr>
-<tr><td>দরপত্রের নাম</td><td>${e(data.tenderName)}</td></tr>
-<tr><td>মোবাইল</td><td>${e(data.phone)}</td></tr>
-<tr><td>তারিখ</td><td>${e(data.date)}</td></tr>
+<tr><td>দরপত্রের ক্রমিক নং</td><td>${e(data.serial)}</td></tr><tr><td>গ্রাহকের নাম</td><td>${e(data.name)}</td></tr>
+<tr><td>ঠিকানা</td><td>${e(data.address)}</td></tr><tr><td>পত্র সংগ্রহের তারিখ</td><td>${e(data.collectionDate)}</td></tr>
+<tr><td>আমি কোন স্থানটি নিতে ইচ্ছুক</td><td>${e(data.place)}</td></tr><tr><td>দরদাতার নাম</td><td>${e(data.tenderName)}</td></tr>
+<tr><td>মোবাইল</td><td>${e(data.phone)}</td></tr><tr><td>তারিখ</td><td>${e(data.date)}</td></tr>
 </table><div class="photo">${data.imageUrl ? `<img src="${e(data.imageUrl)}" alt="আবেদনকারীর ছবি">` : "আবেদনকারীর ছবি"}</div></section>
-<div class="reference">রসিদ / রেফারেন্স নম্বর: <strong>${e(data.reference)}</strong></div>
-<p class="note">আপনার দরপত্র রেজিস্ট্রেশন তথ্য গ্রহণ করা হয়েছে। রসিদটি ভবিষ্যতের প্রয়োজনে সংরক্ষণ করুন।</p>
+<div class="reference">দরপত্র নম্বর: <strong>${e(data.tenderNumber)}</strong></div>
+<p class="note">আপনার দরপত্র রেজিস্ট্রেশন তথ্য গ্রহণ করা হয়েছে। অনুমোদনের পর চূড়ান্ত রসিদ সংগ্রহ করুন।</p>
 <div class="sign"><div>আবেদনকারীর স্বাক্ষর</div><div>গ্রহণকারীর স্বাক্ষর</div></div>
-<footer class="footer">Friends Squad 2.0 · Tender Registration</footer>
 </main><button onclick="window.print()">প্রিন্ট / PDF হিসেবে সংরক্ষণ</button></body></html>`;
   downloadReceipt(html, "friends-squad-tender-receipt.html", form, "দরপত্রের রসিদ ডাউনলোড করুন");
 }
@@ -287,60 +271,42 @@ $("tenderEntry").addEventListener("submit", async event => {
   const form = event.currentTarget;
   const submit = form.querySelector('[type="submit"]');
   submit.disabled = true;
-
+  let stage = "তথ্য যাচাই";
   try {
     const values = new FormData(form);
-
-    if (String(values.get("code")) !== ADMIN_CODE) {
-      throw new Error("Error! Please Correct Code.");
-    }
-
-    const setting = await db
-      .collection("registrationSettings").doc("main").get();
-
-    if (setting.exists && setting.data().tenderLocked === true) {
-      throw new Error("দরপত্র রেজিস্ট্রেশন বর্তমানে বন্ধ।");
-    }
-
+    if (String(values.get("code") || "").trim() !== ADMIN_CODE) throw new Error("কোডটি সঠিক নয়। আবার চেষ্টা করুন।");
+    stage = "রেজিস্ট্রেশন সেটিংস যাচাই";
+    const setting = await db.collection("registrationSettings").doc("main").get();
+    if (setting.exists && setting.data().tenderLocked === true) throw new Error("দরপত্র রেজিস্ট্রেশন বর্তমানে বন্ধ।");
+    const required = ["serial","name","address","collectionDate","place","tenderName","phone","date"];
+    for (const key of required) if (!String(values.get(key) || "").trim()) throw new Error("সব তথ্য পূরণ করুন।");
+    stage = "ছবি আপলোড";
     const imageUrl = await uploadImage(values.get("image"));
-
     const tenderRef = db.collection("tenderApplications").doc();
-    await tenderRef.set({
-      serial: values.get("serial"),
-      name: values.get("name"),
-      address: values.get("address"),
-      collectionDate: values.get("collectionDate"),
-      submissionDate: values.get("submissionDate"),
-      place: values.get("place"),
-      tenderName: values.get("tenderName"),
-      phone: values.get("phone"),
-            date: values.get("date"),
-      imageUrl,
-      createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    });
-
-    showStatus(form, "দরপত্রের রেজিস্ট্রেশন জমা হয়েছে।", true);
-    addTenderReceiptDownload(form, {
-      serial: values.get("serial"),
-      name: values.get("name"),
-      address: values.get("address"),
-      tenderName: values.get("tenderName"),
-      place: values.get("place"),
-      collectionDate: values.get("collectionDate"),
-      submissionDate: values.get("submissionDate"),
-      phone: values.get("phone"),
-      date: values.get("date"),
-      imageUrl,
-      reference: tenderRef.id
-    });
+    let tenderNumber = "";
+    for (let attempt=0; attempt<20; attempt++) {
+      const candidate = "000" + String(Math.floor(Math.random()*10000000)).padStart(7,"0");
+      const existing = await db.collection("tenderApplications").where("tenderNumber","==",candidate).limit(1).get();
+      if (existing.empty) { tenderNumber = candidate; break; }
+    }
+    if (!tenderNumber) throw new Error("দরপত্র নম্বর তৈরি করা যায়নি। আবার চেষ্টা করুন।");
+    stage = "দরপত্র আবেদন সংরক্ষণ";
+    const data = {
+      serial:String(values.get("serial")).trim(), name:String(values.get("name")).trim(),
+      address:String(values.get("address")).trim(), collectionDate:String(values.get("collectionDate")),
+      place:String(values.get("place")).trim(), tenderName:String(values.get("tenderName")).trim(),
+      phone:String(values.get("phone")).trim(), date:String(values.get("date")), imageUrl,
+      tenderNumber, approved:false, createdAt:firebase.firestore.FieldValue.serverTimestamp()
+    };
+    await tenderRef.set(data);
+    showStatus(form, "দরপত্রের রেজিস্ট্রেশন জমা হয়েছে।\nআপনার দরপত্র নম্বর: " + tenderNumber + "\nনম্বরটি সংরক্ষণ করুন। অনুমোদনের পর চূড়ান্ত রসিদ পাবেন।", true);
+    addTenderReceiptDownload(form, data);
     form.reset();
   } catch (error) {
-    showStatus(form, error.message || "রেজিস্ট্রেশন সম্পন্ন হয়নি।");
-  } finally {
-    submit.disabled = false;
-  }
+    console.error("Tender registration failed at:", stage, error);
+    showStatus(form, "সমস্যার ধাপ: " + stage + "\n" + (error.message || "রেজিস্ট্রেশন সম্পন্ন হয়নি।"));
+  } finally { submit.disabled = false; }
 });
-
 
 // Registration type buttons: open immediately, then sync lock state from Firestore.
 (function setupRegistrationChoices() {
