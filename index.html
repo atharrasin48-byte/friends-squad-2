@@ -376,7 +376,7 @@ section .section-title h2:after{content:"";display:block;width:42%;height:2px;ma
           }
         });
       }
-      document.querySelectorAll("[data-media-tab]").forEach(btn=>btn.addEventListener("click",()=>{activeMediaType=btn.dataset.mediaTab;document.querySelectorAll("[data-media-tab]").forEach(b=>{const active=b===btn;b.classList.toggle("active",active);b.setAttribute("aria-selected",String(active))});renderMedia()}));
+      document.querySelectorAll("[data-media-tab]").forEach(btn=>btn.addEventListener("click",()=>{const selectedType=btn.dataset.mediaTab;activeMediaType=activeMediaType===selectedType?null:selectedType;document.querySelectorAll("[data-media-tab]").forEach(b=>{const active=b.dataset.mediaTab===activeMediaType;b.classList.toggle("active",active);b.setAttribute("aria-selected",String(active))});renderMedia()}));
       if(mediaItems.length) document.getElementById("mediaSection").style.display="";
     }catch(e){}
   }
