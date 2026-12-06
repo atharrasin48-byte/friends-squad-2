@@ -185,20 +185,19 @@ service cloud.firestore {
       allow create: if request.auth != null && request.auth.uid == uid
         && request.resource.data.keys().hasOnly(['uid','name','username','photoURL','createdAt','updatedAt'])
         && request.resource.data.uid == uid
-        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 70
-        && request.resource.data.username is string && request.resource.data.username.matches('^[a-z0-9._]{3,20} {
-      allow read: if true;
-      allow write: if isAdmin();
-    }
-  }
-}
-)
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 70
+        && request.resource.data.username is string
+        && request.resource.data.username.matches('^[a-z0-9._]{3,20}$')
         && request.resource.data.photoURL is string
-        && request.resource.data.createdAt is timestamp
+        && request.resource.data.createdAt == request.time
         && request.resource.data.updatedAt == request.time;
       allow update: if request.auth != null && request.auth.uid == uid
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','photoURL','updatedAt'])
-        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 70
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 70
         && request.resource.data.photoURL is string
         && request.resource.data.updatedAt == request.time;
       allow delete: if false;
