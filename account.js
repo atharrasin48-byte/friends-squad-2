@@ -74,6 +74,7 @@ async function loadProfile(user){
   $("profileName").textContent=currentProfile.name||"";$("profileUsername").textContent="@"+(currentProfile.username||"");
   $("editName").value=currentProfile.name||"";$("editAge").value=currentProfile.age||"";$("editEmail").value=currentProfile.email||user.email||"";
   showPanel("profile");
+  if(new URLSearchParams(window.location.search).get("edit")!=="1"){window.location.replace("./connect.html");return;}
  }catch(err){showPanel("auth");status("authStatus",friendly(err));}
 }
 auth.onAuthStateChanged(async user=>{
