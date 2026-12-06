@@ -308,7 +308,7 @@ $("tenderEntry").addEventListener("submit", async event => {
   } finally { submit.disabled = false; }
 });
 
-// Registration type buttons: open immediately, then sync lock state from Firestore.
+// Registration type buttons: check the lock state BEFORE showing or scrolling to a form.
 (function setupRegistrationChoices() {
   const choices = document.querySelectorAll(".choice[data-form]");
   const memberForm = document.getElementById("memberForm");
@@ -317,6 +317,7 @@ $("tenderEntry").addEventListener("submit", async event => {
   const tenderHint = document.getElementById("tenderLockHint");
   const memberButton = document.querySelector('.choice[data-form="member"]');
   const tenderButton = document.querySelector('.choice[data-form="tender"]');
+  let clickRequest = 0;
 
   async function readRegistrationSettings() {
     try {
@@ -338,29 +339,39 @@ $("tenderEntry").addEventListener("submit", async event => {
 
   choices.forEach(button => {
     button.addEventListener("click", async () => {
+      const request = ++clickRequest;
       const selected = button.dataset.form;
-      choices.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+      const target = selected === "member" ? memberForm : tenderForm;
+      const hint = selected === "member" ? memberHint : tenderHint;
+
+      // Keep both forms hidden while the current lock state is being checked.
       memberForm.classList.remove("active");
       tenderForm.classList.remove("active");
-
-      // Show the requested form immediately instead of waiting for Firestore.
-      const target = selected === "member" ? memberForm : tenderForm;
-      target.classList.add("active");
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      choices.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+      if (hint) hint.textContent = "রেজিস্ট্রেশনের অবস্থা যাচাই করা হচ্ছে…";
 
       const settings = await readRegistrationSettings();
-      if (!settings) return;
+      if (request !== clickRequest) return;
+
+      // Fail closed: if settings cannot be checked, do not reveal either form.
+      if (!settings) {
+        if (hint) hint.textContent = "রেজিস্ট্রেশনের অবস্থা যাচাই করা যায়নি। পরে আবার চেষ্টা করুন।";
+        return;
+      }
+
       const locked = selected === "member" ? settings.memberLocked : settings.tenderLocked;
       if (locked) {
-        target.classList.remove("active");
-        const hint = selected === "member" ? memberHint : tenderHint;
         if (hint) hint.textContent = selected === "member"
-          ? "সদস্য রেজিস্ট্রেশন বর্তমানে বন্ধ। Admin চালু করলে আবার চেষ্টা করুন।"
-          : "দরপত্র রেজিস্ট্রেশন বর্তমানে বন্ধ। Admin চালু করলে আবার চেষ্টা করুন।";
+          ? "সদস্য রেজিস্ট্রেশন বর্তমানে বন্ধ।"
+          : "দরপত্র রেজিস্ট্রেশন বর্তমানে বন্ধ।";
+        return;
       }
+
+      target.classList.add("active");
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   });
 
-  // Refresh labels/icons on page load; the forms remain hidden until selected.
+  // Read status on page load; never reveal a form automatically.
   readRegistrationSettings();
 })();
