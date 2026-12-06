@@ -26,19 +26,50 @@
 @media(max-width:600px){.editor-fields,.color-grid{grid-template-columns:1fr}.editor-tabs .editor-tab{flex:1 1 40%}.editor-actions button{width:100%}}
 .media-row button.is-hidden-toggle{background:#facc15!important;color:#42206!important;border:2px solid #eab308!important;box-shadow:0 0 0 2px rgba(250,204,21,.22)!important}
 @media(max-width:520px){.search-line{flex-direction:column;align-items:stretch}.search-line button{width:100%;margin:0}.search-person img{width:68px;height:82px}}
+
+.admin-dashboard{border:1px solid #20d9c455;background:linear-gradient(145deg,#14243b,#101a30)}
+.dashboard-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.dashboard-head h2{margin:0}
+.dashboard-refresh{background:#0d9488}
+.dashboard-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.dashboard-metric{padding:16px;border:1px solid #ffffff20;border-radius:14px;background:linear-gradient(145deg,#192b46,#111d33);min-width:0}
+.dashboard-metric span{display:block;color:#aeb8d3;font-size:13px;font-weight:700}
+.dashboard-metric strong{display:block;color:#75eee0;font-size:30px;line-height:1.3;margin-top:5px;font-variant-numeric:tabular-nums}
+.dashboard-metric small{display:block;color:#899bb8;margin-top:3px}
+.admin-shortcuts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.admin-shortcuts a{display:inline-block;text-decoration:none;color:#d9fffa;background:#163d48;border:1px solid #267e7b;border-radius:10px;padding:9px 12px;font-size:13px;font-weight:700}
+.admin-shortcuts a:hover{background:#20bfae;color:#062d31}
+.admin-section{scroll-margin-top:14px}
+@media(max-width:700px){.dashboard-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-metric{padding:13px}.dashboard-metric strong{font-size:26px}}
+@media(max-width:380px){.dashboard-metrics{grid-template-columns:1fr 1fr}.admin-shortcuts a{flex:1 1 45%;text-align:center}}
 </style></head><body><div class="wrap">
 <h1>Friends Squad 2.0 — Admin Panel</h1>
 <div id="login" class="card"><h2>Admin Login</h2><p class="muted">Only your Firebase account should be allowed here.</p>
 <input id="email" type="email" placeholder="Admin email"><input id="password" type="password" placeholder="Password"><button id="loginBtn">Login</button><div id="loginMsg" class="status"></div></div>
 <div id="app">
 <div class="status">Logged in. <button id="logoutBtn">Logout</button></div>
-<div class="card"><h2>Member Registration</h2><p id="memberAdminStatus" class="status">অবস্থা যাচাই হচ্ছে…</p><button id="toggleMemberLock">লোড হচ্ছে…</button><h3>Member Registration Applications</h3><p class="muted">ব্যক্তিগত তথ্য শুধু Admin Panel-এ দেখা যাবে। Approve করলে শুধু নাম, ছবি ও role public Members-এ যোগ হবে।</p><div id="applicationList">Loading...</div></div>
-<div class="card"><h2>Tender Registration</h2><p id="tenderAdminStatus" class="status">অবস্থা যাচাই হচ্ছে…</p><button id="toggleTenderLock">লোড হচ্ছে…</button><div id="tenderApplicationList"></div></div>
-<div class="card"><h2>Members</h2><p class="muted">Add members, edit details, replace photos, or delete members.</p>
+<div class="card admin-dashboard" id="adminDashboard">
+  <div class="dashboard-head"><div><h2>Admin Dashboard</h2><p class="muted small">ওয়েবসাইটের গুরুত্বপূর্ণ অবস্থা এক নজরে দেখো।</p></div><button type="button" class="dashboard-refresh" id="refreshDashboard">↻ Refresh Overview</button></div>
+  <div class="dashboard-metrics">
+    <div class="dashboard-metric"><span>সংরক্ষিত সদস্য</span><strong id="dashMembers">—</strong><small>মুছে ফেলা রেকর্ড বাদে</small></div>
+    <div class="dashboard-metric"><span>সদস্য আবেদন অপেক্ষমাণ</span><strong id="dashMemberApps">—</strong><small>অনুমোদনের অপেক্ষায়</small></div>
+    <div class="dashboard-metric"><span>দরপত্র অপেক্ষমাণ</span><strong id="dashTenderApps">—</strong><small>অনুমোদনের অপেক্ষায়</small></div>
+    <div class="dashboard-metric"><span>প্রকাশিত নোটিশ</span><strong id="dashNotices">—</strong><small>Firestore-এ সংরক্ষিত</small></div>
+    <div class="dashboard-metric"><span>প্রকাশিত মিডিয়া</span><strong id="dashMedia">—</strong><small>ছবি ও ভিডিও</small></div>
+  </div>
+  <p id="dashboardUpdated" class="muted small" aria-live="polite">তথ্য লোড হচ্ছে…</p>
+  <h3>দ্রুত বিভাগে যাও</h3>
+  <nav class="admin-shortcuts" aria-label="Admin quick navigation">
+    <a href="#member-registration">সদস্য রেজিস্ট্রেশন</a><a href="#tender-management">দরপত্র</a><a href="#members-management">সদস্য তালিকা</a><a href="#notice-management">নোটিশ</a><a href="#media-management">ছবি ও ভিডিও</a><a href="#website-editor">ওয়েবসাইট ডিজাইন</a>
+  </nav>
+</div>
+<div class="card admin-section" id="member-registration"><h2>Member Registration</h2><p id="memberAdminStatus" class="status">অবস্থা যাচাই হচ্ছে…</p><button id="toggleMemberLock">লোড হচ্ছে…</button><h3>Member Registration Applications</h3><p class="muted">ব্যক্তিগত তথ্য শুধু Admin Panel-এ দেখা যাবে। Approve করলে শুধু নাম, ছবি ও role public Members-এ যোগ হবে।</p><div id="applicationList">Loading...</div></div>
+<div class="card admin-section" id="tender-management"><h2>Tender Registration</h2><p id="tenderAdminStatus" class="status">অবস্থা যাচাই হচ্ছে…</p><button id="toggleTenderLock">লোড হচ্ছে…</button><div id="tenderApplicationList"></div></div>
+<div class="card admin-section" id="members-management"><h2>Members</h2><p class="muted">Add members, edit details, replace photos, or delete members.</p>
 <div class="grid"><div><input id="mId" placeholder="Member ID (for existing: member1, member2...)"><input id="mName" placeholder="Name"><input id="mRole" placeholder="Role"><textarea id="mBio" rows="5" placeholder="Member details / bio"></textarea><input id="mPhoto" type="file" accept="image/*"><button id="saveMember">Save Member</button><button id="clearMember">Clear</button></div><div><div id="memberList"></div></div></div></div>
-<div class="card"><h2>নোটিশ প্রকাশ</h2><p class="muted">নোটিশের বিষয় ও বিস্তারিত আলাদা করে লিখুন। হোমপেজে বিষয়, সংক্ষিপ্ত বিবরণ ও প্রকাশের তারিখ দেখা যাবে।</p><input id="nId" placeholder="নোটিশ আইডি (নতুন হলে খালি রাখুন)"><label for="nTitle">নোটিশের বিষয়</label><input id="nTitle" placeholder="যেমন: জরুরি সভার বিজ্ঞপ্তি"><label for="nBody">নোটিশের বিস্তারিত বিবরণ</label><textarea id="nBody" rows="5" placeholder="এখানে নোটিশের সম্পূর্ণ বিবরণ লিখুন..."></textarea><button id="saveNotice">নোটিশ প্রকাশ করুন</button><div id="noticeList"></div></div>
-<div class="card"><h2>Photos & Videos</h2><input id="mediaTitle" placeholder="Title"><select id="mediaType"><option value="photo">Photo</option><option value="video">Video</option></select><input id="mediaFile" type="file" accept="image/*,video/*"><button id="uploadMedia">Upload</button><div id="mediaList"></div></div>
-<div class="card editor-card">
+<div class="card admin-section" id="notice-management"><h2>নোটিশ প্রকাশ</h2><p class="muted">নোটিশের বিষয় ও বিস্তারিত আলাদা করে লিখুন। হোমপেজে বিষয়, সংক্ষিপ্ত বিবরণ ও প্রকাশের তারিখ দেখা যাবে।</p><input id="nId" placeholder="নোটিশ আইডি (নতুন হলে খালি রাখুন)"><label for="nTitle">নোটিশের বিষয়</label><input id="nTitle" placeholder="যেমন: জরুরি সভার বিজ্ঞপ্তি"><label for="nBody">নোটিশের বিস্তারিত বিবরণ</label><textarea id="nBody" rows="5" placeholder="এখানে নোটিশের সম্পূর্ণ বিবরণ লিখুন..."></textarea><button id="saveNotice">নোটিশ প্রকাশ করুন</button><div id="noticeList"></div></div>
+<div class="card admin-section" id="media-management"><h2>Photos & Videos</h2><input id="mediaTitle" placeholder="Title"><select id="mediaType"><option value="photo">Photo</option><option value="video">Video</option></select><input id="mediaFile" type="file" accept="image/*,video/*"><button id="uploadMedia">Upload</button><div id="mediaList"></div></div>
+<div class="card editor-card admin-section" id="website-editor">
 <h2>Website Text & Design</h2>
 <p class="muted">এই এডিটর থেকে হোমপেজের লেখা, বাটন, স্ক্রিন ও অন্যান্য ডিজাইন বদলাতে পারবে। পরিবর্তন সেভ করলে মূল ওয়েবসাইটে দেখা যাবে।</p>
 <div class="editor-tabs"><button type="button" class="editor-tab active" data-editor-tab="text">✍️ Text</button><button type="button" class="editor-tab" data-editor-tab="colors">🎨 Colors</button><button type="button" class="editor-tab" data-editor-tab="design">🖥️ Design</button><button type="button" class="editor-tab" data-editor-tab="advanced">⚙️ Advanced</button></div>
@@ -336,6 +367,22 @@ async function loadTenderAdmin(){
  });
 }
 
+
+async function loadDashboard(){
+ const fields=[
+  ["dashMembers",async()=>{const snap=await db.collection("members").get();return snap.docs.filter(d=>(d.data()||{}).deleted!==true).length;}],
+  ["dashMemberApps",async()=>{const snap=await db.collection("memberApplications").get();return snap.size;}],
+  ["dashTenderApps",async()=>{const snap=await db.collection("tenderApplications").get();return snap.docs.filter(d=>(d.data()||{}).approved!==true).length;}],
+  ["dashNotices",async()=>{const snap=await db.collection("notices").get();return snap.size;}],
+  ["dashMedia",async()=>{const snap=await db.collection("media").get();return snap.docs.filter(d=>(d.data()||{}).hidden!==true).length;}]
+ ];
+ const results=await Promise.allSettled(fields.map(([,read])=>read()));
+ results.forEach((result,index)=>{$(fields[index][0]).textContent=result.status==="fulfilled"?Number(result.value).toLocaleString("bn-BD"):"—";});
+ const failed=results.some(result=>result.status==="rejected");
+ $("dashboardUpdated").textContent=(failed?"কিছু তথ্য লোড হয়নি। Refresh করে আবার চেষ্টা করো।":"সর্বশেষ আপডেট: ")+new Date().toLocaleString("bn-BD",{dateStyle:"medium",timeStyle:"short"});
+}
+$("refreshDashboard").onclick=async()=>{const button=$("refreshDashboard");button.disabled=true;button.textContent="লোড হচ্ছে…";try{await loadDashboard()}catch(error){$("dashboardUpdated").textContent="তথ্য লোড করা যায়নি: "+error.message}finally{button.disabled=false;button.textContent="↻ Refresh Overview"}};
+
 async function loadAll(){
  const jobs=[
   ["সদস্য তালিকা",loadMembers],
@@ -349,5 +396,6 @@ async function loadAll(){
  try{await repairApprovedMemberPhotos()}catch(error){console.warn("Photo repair skipped; continuing admin load:",error)}
  const results=await Promise.allSettled(jobs.map(([,run])=>run()));
  results.forEach((result,index)=>{if(result.status==="rejected")console.error(jobs[index][0]+" লোড হয়নি:",result.reason)});
+ await loadDashboard();
 }
 </script></body></html>
