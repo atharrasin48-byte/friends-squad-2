@@ -125,6 +125,10 @@ section .section-title h2:after{content:"";display:block;width:42%;height:2px;ma
 .notice-copy{min-width:0}.notice-copy small{color:#8db7ce;font-size:11px;font-weight:700}.notice-copy h3{color:#e9fbff!important;margin:3px 0 5px;font-size:18px}.notice-copy p{color:#b7cddd!important;margin:0;font-size:14px;line-height:1.5}
 .notice-open-btn{width:46px;height:46px;border:1px solid rgba(32,230,224,.4)!important;border-radius:50%!important;background:linear-gradient(110deg,#00bfa9,#087fe8)!important;color:#031726!important;font-size:25px;cursor:pointer;box-shadow:0 4px 14px rgba(0,190,190,.2)}
 .notice-detail-modal{background:linear-gradient(145deg,#0e2b46,#071a30)!important;color:#eaf7ff;border-color:rgba(58,218,235,.3)!important}.notice-detail-modal h2{color:#8ff9ef!important;margin:8px 0 16px}.notice-detail-modal #noticeDetailBody{white-space:pre-wrap;line-height:1.8;color:#d0e5f2}.notice-detail-date{color:#78e9f0;font-weight:700;font-size:13px}
+.media-tabs{display:flex;justify-content:center;gap:12px;margin:0 auto 22px;padding:6px;border:1px solid rgba(58,218,235,.2);border-radius:16px;background:rgba(7,26,48,.7);max-width:360px}
+.media-tab{flex:1;border:1px solid transparent;border-radius:11px;padding:12px 16px;background:transparent;color:#b7d4e6;font-weight:800;font-size:14px;cursor:pointer}
+.media-tab.active{background:linear-gradient(110deg,#00bfa9,#087fe8);color:#031726;box-shadow:0 4px 14px rgba(0,190,190,.2)}
+
 .member{padding:0 0 18px!important;overflow:hidden;text-align:center;background:linear-gradient(180deg,#123c60 0 105px,#0b2038 105px 100%)!important;color:#eaf7ff;border:1px solid rgba(58,218,235,.28)!important;box-shadow:0 8px 22px #0003}.member-photo-wrap{padding-top:32px}.member img{width:132px!important;height:145px!important;object-fit:cover;border:5px solid #d7faff!important;border-radius:20px!important;box-shadow:0 5px 18px #0004!important}.member h3{color:#e9fbff!important;margin:13px 10px 2px!important;font-size:18px}.member p{color:#9eb8ce!important;margin:0 10px 13px}.member-details-btn{border:1px solid rgba(73,245,235,.5)!important;border-radius:28px!important;padding:10px 19px;background:linear-gradient(110deg,#00bfa9,#087fe8)!important;color:#031726!important;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 4px 12px rgba(0,190,190,.2)}
 @media(max-width:600px){.notice-card{grid-template-columns:66px minmax(0,1fr) 40px;gap:11px;padding:14px 12px!important}.notice-date-box{min-height:68px}.notice-date-box strong{font-size:23px}.notice-copy h3{font-size:16px}.notice-copy p{font-size:13px}.notice-open-btn{width:39px;height:39px}.member img{width:112px!important;height:125px!important}}
 </style></head>
@@ -154,6 +158,10 @@ section .section-title h2:after{content:"";display:block;width:42%;height:2px;ma
 </section>
 <section class="public-section" id="mediaSection" style="display:none">
   <div class="section-title"><h2 data-i18n="mediaTitle">Photos & Videos</h2><p data-i18n="mediaSubtitle">Memories from the squad</p></div>
+  <div class="media-tabs" role="tablist" aria-label="Media categories">
+    <button type="button" class="media-tab active" data-media-tab="photo" aria-selected="true">📷 Photos</button>
+    <button type="button" class="media-tab" data-media-tab="video" aria-selected="false">▶ Videos</button>
+  </div>
   <div class="media-grid" id="mediaGrid"></div>
 </section>
 <section id="contact"><div class="card contact"><div class="section-title"><h2 data-i18n="contactTitle">Contact Us</h2><p data-i18n="contactSubtitle">Want to connect with Friends Squad 2.0? Give us a call.</p></div><a class="phone" href="tel:01727553988">Call: 01727553988</a></div></section>
@@ -344,10 +352,19 @@ section .section-title h2:after{content:"";display:block;width:42%;height:2px;ma
       if(snap.size) document.getElementById("noticesSection").style.display="";
     }catch(e){}
     try{
-      const snap=await db.collection("media").orderBy("createdAt","desc").limit(30).get();
-      const grid=document.getElementById("mediaGrid"); grid.innerHTML="";
-      snap.forEach(d=>{const x=d.data();if(x.hidden===true)return;const el=document.createElement("div");el.className="media-card";if(x.type==="video")el.innerHTML='<video controls src="'+esc(x.url)+'"></video><p>'+esc(x.title||"")+'</p>';else el.innerHTML='<img src="'+esc(x.url)+'" alt="'+esc(x.title||"Photo")+'"><p>'+esc(x.title||"")+'</p>';grid.appendChild(el);});
-      if(grid.children.length) document.getElementById("mediaSection").style.display="";
+      const snap=await db.collection("media").orderBy("createdAt","desc").limit(100).get();
+      const grid=document.getElementById("mediaGrid"); const mediaItems=[];
+      snap.forEach(d=>{const x=d.data();if(x.hidden===true)return;mediaItems.push(x)});
+      let activeMediaType="photo";
+      function renderMedia(){
+        grid.innerHTML="";
+        const filtered=mediaItems.filter(x=>activeMediaType==="video"?x.type==="video":x.type!=="video");
+        if(!filtered.length){const empty=document.createElement("p");empty.className="muted";empty.style.gridColumn="1/-1";empty.style.textAlign="center";empty.textContent=activeMediaType==="video"?"এখনো কোনো ভিডিও প্রকাশ করা হয়নি।":"এখনো কোনো ছবি প্রকাশ করা হয়নি।";grid.appendChild(empty);return}
+        filtered.forEach(x=>{const el=document.createElement("div");el.className="media-card";if(x.type==="video")el.innerHTML='<video controls playsinline preload="metadata" src="'+esc(x.url)+'"></video><p>'+esc(x.title||"")+'</p>';else el.innerHTML='<img loading="lazy" src="'+esc(x.url)+'" alt="'+esc(x.title||"Photo")+'"><p>'+esc(x.title||"")+'</p>';grid.appendChild(el);});
+      }
+      document.querySelectorAll("[data-media-tab]").forEach(btn=>btn.addEventListener("click",()=>{activeMediaType=btn.dataset.mediaTab;document.querySelectorAll("[data-media-tab]").forEach(b=>{const active=b===btn;b.classList.toggle("active",active);b.setAttribute("aria-selected",String(active))});renderMedia()}));
+      renderMedia();
+      if(mediaItems.length) document.getElementById("mediaSection").style.display="";
     }catch(e){}
   }
   let activeSiteSettings={};
