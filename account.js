@@ -45,6 +45,7 @@ $("signupForm").addEventListener("submit",async e=>{
    const taken=await tx.get(usernameRef);if(taken.exists)throw new Error("এই Username আগে থেকেই ব্যবহৃত হচ্ছে। অন্য Username দাও।");
    tx.set(usernameRef,{uid:createdUser.uid,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
    tx.set(profileRef,{uid:createdUser.uid,name,username,age,email,photoURL,createdAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+   tx.set(db.collection("publicProfiles").doc(createdUser.uid),{uid:createdUser.uid,name,username,photoURL,createdAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
   });
   profileCreated=true;
   await createdUser.sendEmailVerification();
@@ -91,6 +92,7 @@ $("editProfileForm").addEventListener("submit",async e=>{
   if(!name||!Number.isInteger(age)||age<13||age>99)throw new Error("নাম ও সঠিক বয়স লিখো।");
   const photoURL=file?await uploadPhoto(file):(currentProfile.photoURL||"");
   await db.collection("userProfiles").doc(auth.currentUser.uid).update({name,age,photoURL,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+  await db.collection("publicProfiles").doc(auth.currentUser.uid).set({name,photoURL,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
   status("profileStatus","প্রোফাইল সফলভাবে আপডেট হয়েছে।",true);await loadProfile(auth.currentUser);
  }catch(err){status("profileStatus",friendly(err));}finally{button.disabled=false;}
 });
