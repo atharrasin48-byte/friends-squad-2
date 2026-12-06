@@ -13,16 +13,16 @@ async function loadAll(){
  const [directorySnap,friendSnap,requestSnap,sentSnap]=await Promise.all([
   db.collection("publicProfiles").limit(100).get(),
   db.collection("friendships").where("memberUids","array-contains",me.uid).get(),
-  db.collection("friendRequests").where("recipientUid","==",me.uid).where("status","==","pending").get(),
-  db.collection("friendRequests").where("senderUid","==",me.uid).where("status","==","pending").get()
+  db.collection("friendRequests").where("recipientUid","==",me.uid).get(),
+  db.collection("friendRequests").where("senderUid","==",me.uid).get()
  ]);
  people=directorySnap.docs.map(d=>d.data()).filter(p=>p.uid!==me.uid);
  const friendUids=new Set();friends=[];
  friendSnap.docs.forEach(d=>{const x=d.data(),uid=(x.memberUids||[]).find(v=>v!==me.uid);if(uid){friendUids.add(uid);}});
  const profiles=new Map(people.map(p=>[p.uid,p]));
  for(const uid of friendUids){let p=profiles.get(uid);if(!p){try{const s=await db.collection("publicProfiles").doc(uid).get();if(s.exists)p=s.data();}catch(_){}}if(p)friends.push(p);}
- incoming=requestSnap.docs.map(d=>({id:d.id,...d.data()}));
- const sent=new Set(sentSnap.docs.map(d=>d.data().recipientUid));
+ incoming=requestSnap.docs.filter(d=>d.data().status==="pending").map(d=>({id:d.id,...d.data()}));
+ const sent=new Set(sentSnap.docs.filter(d=>d.data().status==="pending").map(d=>d.data().recipientUid));
  $("friendCount").textContent=friends.length;$("requestCount").textContent=incoming.length;
  renderDirectory(sent,friendUids);
  renderFriends();renderRequests();
@@ -35,7 +35,7 @@ function renderDirectory(sent=new Set(),friendUids=new Set()){
 function renderFriends(){$("friendsList").innerHTML=friends.length?friends.map(p=>personCard(p,"chat","Chat",false)).join(""):'<p class="muted">এখনো কোনো বন্ধু যুক্ত হয়নি। Find Friends থেকে বন্ধু খুঁজে নাও।</p>';}
 function renderRequests(){$("requestsList").innerHTML=incoming.length?incoming.map(r=>{const p=people.find(x=>x.uid===r.senderUid)||{uid:r.senderUid,name:"Friends Squad Member",username:"",photoURL:""};return '<article class="person"><img src="'+escapeHtml(p.photoURL||fallback(p.name))+'" alt=""><div class="person-info"><b>'+escapeHtml(p.name)+'</b><small>@'+escapeHtml(p.username||"")+' • Friend Request</small></div><button class="person-action" data-action="accept" data-id="'+escapeHtml(r.id)+'" data-uid="'+escapeHtml(r.senderUid)+'">Accept</button><button class="person-action" data-action="reject" data-id="'+escapeHtml(r.id)+'" data-uid="'+escapeHtml(r.senderUid)+'">Reject</button></article>';}).join(""):'<p class="muted">নতুন Friend Request নেই।</p>';}
 document.querySelectorAll(".nav-item").forEach(b=>b.addEventListener("click",()=>switchView(b.dataset.view)));
-$("searchInput").addEventListener("input",()=>{const sent=new Set();db.collection("friendRequests").where("senderUid","==",me.uid).where("status","==","pending").get().then(s=>{s.docs.forEach(d=>sent.add(d.data().recipientUid));return db.collection("friendships").where("memberUids","array-contains",me.uid).get();}).then(s=>{const ids=new Set();s.docs.forEach(d=>(d.data().memberUids||[]).forEach(u=>{if(u!==me.uid)ids.add(u);}));renderDirectory(sent,ids);}).catch(()=>renderDirectory());});
+$("searchInput").addEventListener("input",()=>{const sent=new Set();db.collection("friendRequests").where("senderUid","==",me.uid).get().then(s=>{s.docs.filter(d=>d.data().status==="pending").forEach(d=>sent.add(d.data().recipientUid));return db.collection("friendships").where("memberUids","array-contains",me.uid).get();}).then(s=>{const ids=new Set();s.docs.forEach(d=>(d.data().memberUids||[]).forEach(u=>{if(u!==me.uid)ids.add(u);}));renderDirectory(sent,ids);}).catch(()=>renderDirectory());});
 $("reloadBtn").onclick=()=>loadAll().catch(e=>say("তালিকা লোড হয়নি: "+e.message));
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-action]");if(!b)return;const action=b.dataset.action,uid=b.dataset.uid;b.disabled=true;
  try{
