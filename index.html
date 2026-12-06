@@ -132,15 +132,10 @@ section .section-title h2:after{content:"";display:block;width:42%;height:2px;ma
 .member{padding:0 0 18px!important;overflow:hidden;text-align:center;background:linear-gradient(180deg,#123c60 0 105px,#0b2038 105px 100%)!important;color:#eaf7ff;border:1px solid rgba(58,218,235,.28)!important;box-shadow:0 8px 22px #0003}.member-photo-wrap{padding-top:32px}.member img{width:132px!important;height:145px!important;object-fit:cover;border:5px solid #d7faff!important;border-radius:20px!important;box-shadow:0 5px 18px #0004!important}.member h3{color:#e9fbff!important;margin:13px 10px 2px!important;font-size:18px}.member p{color:#9eb8ce!important;margin:0 10px 13px}.member-details-btn{border:1px solid rgba(73,245,235,.5)!important;border-radius:28px!important;padding:10px 19px;background:linear-gradient(110deg,#00bfa9,#087fe8)!important;color:#031726!important;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 4px 12px rgba(0,190,190,.2)}
 @media(max-width:600px){.notice-card{grid-template-columns:66px minmax(0,1fr) 40px;gap:11px;padding:14px 12px!important}.notice-date-box{min-height:68px}.notice-date-box strong{font-size:23px}.notice-copy h3{font-size:16px}.notice-copy p{font-size:13px}.notice-open-btn{width:39px;height:39px}.member img{width:112px!important;height:125px!important}}
 
-/* Media previews stay hidden until the visitor opens an item. */
-.media-card-collapsed{padding:18px 20px!important;min-height:92px;display:flex;flex-direction:column;justify-content:center;gap:14px}
-.media-title-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:4px 0;border:0;background:transparent;color:#eaf7ff;text-align:left;font:inherit;font-size:clamp(18px,3vw,24px);cursor:pointer}
-.media-title-toggle:after{content:"＋";flex:none;width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(32,230,224,.4);border-radius:50%;color:#73eee8;font-size:22px}
-.media-title-toggle.is-open:after{content:"−"}
-.media-preview[hidden]{display:none!important}
-.media-preview img,.media-preview video{display:block;width:100%;max-height:420px;object-fit:contain;border-radius:14px;background:#050b13}
-.media-card-expanded{gap:16px}
-@media(max-width:600px){.media-card-collapsed{padding:18px 16px!important;min-height:86px}}
+/* Photos and videos appear only after choosing their category tab. */
+#mediaGrid[hidden]{display:none!important}
+#mediaGrid .media-display-item{display:block;width:100%;max-height:420px;object-fit:contain;border-radius:14px;background:#050b13}
+#mediaGrid video.media-display-item{height:auto;aspect-ratio:16/9}
 </style></head>
 <body>
 
@@ -169,7 +164,7 @@ section .section-title h2:after{content:"";display:block;width:42%;height:2px;ma
 <section class="public-section" id="mediaSection" style="display:none">
   <div class="section-title"><h2 data-i18n="mediaTitle">Photos & Videos</h2><p data-i18n="mediaSubtitle">Memories from the squad</p></div>
   <div class="media-tabs" role="tablist" aria-label="Media categories">
-    <button type="button" class="media-tab active" data-media-tab="photo" aria-selected="true">📷 Photos</button>
+    <button type="button" class="media-tab" data-media-tab="photo" aria-selected="false">📷 Photos</button>
     <button type="button" class="media-tab" data-media-tab="video" aria-selected="false">▶ Videos</button>
   </div>
   <div class="media-grid" id="mediaGrid"></div>
@@ -365,36 +360,23 @@ section .section-title h2:after{content:"";display:block;width:42%;height:2px;ma
       const snap=await db.collection("media").orderBy("createdAt","desc").limit(100).get();
       const grid=document.getElementById("mediaGrid"); const mediaItems=[];
       snap.forEach(d=>{const x=d.data();if(x.hidden===true)return;mediaItems.push(x)});
-      let activeMediaType="photo";
+      let activeMediaType=null;
+      grid.hidden=true;
       function renderMedia(){
         grid.innerHTML="";
+        if(!activeMediaType){grid.hidden=true;return}
         const filtered=mediaItems.filter(x=>activeMediaType==="video"?x.type==="video":x.type!=="video");
+        grid.hidden=false;
         if(!filtered.length){const empty=document.createElement("p");empty.className="muted";empty.style.gridColumn="1/-1";empty.style.textAlign="center";empty.textContent=activeMediaType==="video"?"এখনো কোনো ভিডিও প্রকাশ করা হয়নি।":"এখনো কোনো ছবি প্রকাশ করা হয়নি।";grid.appendChild(empty);return}
-        filtered.forEach((x,index)=>{
-          const el=document.createElement("article");el.className="media-card media-card-collapsed";
-          const title=document.createElement("button");title.type="button";title.className="media-title-toggle";
-          title.textContent=x.title||("#"+(index+1));title.setAttribute("aria-expanded","false");
-          const preview=document.createElement("div");preview.className="media-preview";preview.hidden=true;
-          title.addEventListener("click",()=>{
-            const opening=preview.hidden;
-            preview.hidden=!opening;
-            el.classList.toggle("media-card-expanded",opening);
-            title.setAttribute("aria-expanded",String(opening));
-            title.classList.toggle("is-open",opening);
-            if(opening&&!preview.dataset.loaded){
-              if(x.type==="video"){
-                const video=document.createElement("video");video.controls=true;video.playsInline=true;video.preload="metadata";video.src=x.url;preview.appendChild(video);
-              }else{
-                const img=document.createElement("img");img.loading="lazy";img.src=x.url;img.alt=x.title||"Photo";preview.appendChild(img);
-              }
-              preview.dataset.loaded="true";
-            }
-          });
-          el.append(title,preview);grid.appendChild(el);
+        filtered.forEach(x=>{
+          if(x.type==="video"){
+            const video=document.createElement("video");video.className="media-display-item";video.controls=true;video.playsInline=true;video.preload="none";video.src=x.url;video.setAttribute("aria-label",x.title||"Video");grid.appendChild(video);
+          }else{
+            const img=document.createElement("img");img.className="media-display-item";img.loading="lazy";img.src=x.url;img.alt=x.title||"Photo";grid.appendChild(img);
+          }
         });
       }
       document.querySelectorAll("[data-media-tab]").forEach(btn=>btn.addEventListener("click",()=>{activeMediaType=btn.dataset.mediaTab;document.querySelectorAll("[data-media-tab]").forEach(b=>{const active=b===btn;b.classList.toggle("active",active);b.setAttribute("aria-selected",String(active))});renderMedia()}));
-      renderMedia();
       if(mediaItems.length) document.getElementById("mediaSection").style.display="";
     }catch(e){}
   }
