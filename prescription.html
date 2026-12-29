@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#087f70"><title>Prescription Maker — Private Admin</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef5f3;color:#17332f;font-family:Arial,"Noto Sans Bengali",sans-serif}.wrap{max-width:760px;margin:auto;padding:16px}.card{background:#fff;border-radius:15px;padding:17px;margin:14px 0;box-shadow:0 4px 18px #17332f12}.top{display:flex;align-items:center;justify-content:space-between;gap:10px}.brand,h2{color:#087f70}.brand{font-size:22px;font-weight:800}h2{font-size:18px;margin:0 0 14px}.field{margin:12px 0}label{font-size:13px;font-weight:700;display:block;margin-bottom:6px}input,select,textarea{width:100%;border:1px solid #cbdcd8;border-radius:9px;padding:11px;font:inherit;background:#fff;color:#17332f}textarea{min-height:80px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.btn{border:0;border-radius:10px;padding:12px 16px;font-weight:700;background:#087f70;color:#fff;cursor:pointer}.light{background:#e1f2ee;color:#087f70}.muted{font-size:12px;color:#607570;line-height:1.5}.readonly{width:100%;border:1px solid #d8e6e2;border-radius:9px;padding:11px;background:#f4f8f7;color:#607570;min-height:42px}.med{border:1px solid #d8e6e2;padding:12px;border-radius:12px;margin:10px 0}.hidden{display:none!important}.paper{background:white;color:#111;padding:25px;min-height:760px}.paper h1{text-align:center;font-size:23px;margin:0}.paper table{width:100%;border-collapse:collapse;margin:12px 0;font-size:12px}.paper th,.paper td{border:1px solid #aaa;padding:7px;text-align:left}.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px}.line{border-top:2px solid #087f70;margin:14px 0}.sign{display:flex;justify-content:space-between;margin-top:65px;font-size:13px}.actions{display:flex;gap:8px;margin-bottom:12px}@media(max-width:520px){.grid{grid-template-columns:1fr}}@media print{body{background:#fff}.top,.formui,.actions,.loginbar{display:none!important}.wrap{padding:0;max-width:none}.card{margin:0;padding:0;box-shadow:none}.paper{padding:10mm;min-height:auto}@page{size:A4;margin:8mm}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="top"><div><div class="brand">✚ Prescription Maker</div><div class="muted">ব্যক্তিগত অ্যাডমিন প্রবেশ</div></div><button class="btn light hidden" id="logout">Logout</button></div>
+<section class="card" id="loginBox">
+<h2>Admin Login</h2><p class="muted">Friends Squad 2.0-এর অনুমোদিত অ্যাডমিন অ্যাকাউন্ট দিয়ে প্রবেশ করো।</p>
+<div class="field"><label for="email">ইমেইল</label><input id="email" type="email" autocomplete="username" placeholder="Admin email"></div>
+<div class="field"><label for="password">পাসওয়ার্ড</label><input id="password" type="password" autocomplete="current-password" placeholder="Password"></div>
+<button class="btn" id="loginBtn">Login</button><p class="muted" id="loginMsg" role="status"></p>
+</section>
+<div id="privateApp" class="hidden">
+<div class="card loginbar"><span class="muted">অ্যাডমিন হিসেবে প্রবেশ করা হয়েছে।</span></div>
+<div class="formui">
+<section class="card"><h2>রোগীর তথ্য / Patient Information</h2>
+<div class="grid">
+<div class="field"><label>নাম / Name</label><input id="name"></div>
+<div class="field"><label>বয়স / Age</label><input id="age"></div>
+<div class="field"><label>তারিখ / Date</label><input id="date" type="date"></div>
+<div class="field"><label>লিঙ্গ / Gender</label><select id="gender"><option value="">নির্বাচন করুন / Select</option><option>পুরুষ / Male</option><option>মহিলা / Female</option><option>অন্যান্য / Other</option></select></div>
+</div>
+<div class="field"><label>ঠিকানা / Address</label><input id="address"></div>
+<div class="field"><label>রোগীর সমস্যা / Patient Problem</label><textarea id="problem" placeholder="সমস্যা লিখুন / Describe the concern"></textarea></div>
+<button class="btn" id="submit">সমস্যা জমা দিন / Submit Problem</button>
+<p class="muted">এই অ্যাপ উপসর্গ দেখে রোগ নির্ণয় বা ওষুধ নির্বাচন করে না। চিকিৎসা-সংক্রান্ত তথ্য যোগ্য চিকিৎসককে যাচাই করতে হবে।</p>
+</section>
+<section class="card" id="meds"><h2>ওষুধের তথ্য / Medicine Details</h2>
+<div class="med">
+<div class="field"><label>ওষুধের নাম / Medicine Name</label><div class="readonly" id="demoName">সমস্যা জমা দিলে ডেমো তথ্য আসবে / Demo details appear after submit</div></div>
+<div class="grid">
+<div class="field"><label>পাওয়ার / Strength</label><div class="readonly" id="demoStrength">—</div></div>
+<div class="field"><label>দিনে কতবার / Frequency</label><div class="readonly" id="demoFrequency">—</div></div>
+<div class="field"><label>খাবারের আগে/পরে / Timing</label><div class="readonly" id="demoTiming">—</div></div>
+<div class="field"><label>কত দিন / Duration</label><div class="readonly" id="demoDuration">—</div></div>
+</div>
+<div class="field"><label>সেবনবিধি / Instructions</label><div class="readonly" id="demoInstructions">ডেমো নির্দেশনা / Demo instructions</div></div>
+</div>
+<p class="muted">এটি কাল্পনিক ডেমো তথ্য—বাস্তব ওষুধ বা চিকিৎসার নির্দেশনা নয়।</p>
+<div class="field"><label>ডাক্তারের পরামর্শ / Doctor's Advice</label><textarea id="advice"></textarea></div>
+<div class="field"><label>আবার কবে আসতে হবে / Follow-up Date</label><input id="follow" type="date"></div>
+<div class="field"><label>চিকিৎসকের নাম / Clinician Name</label><input id="doctor"></div>
+<button class="btn" id="save">প্রেসক্রিপশন তৈরি করুন / Create Prescription</button>
+</section>
+</div>
+<section class="card hidden" id="result"><div class="actions"><button class="btn" onclick="window.print()">PDF ডাউনলোড / Print or Save PDF</button><button class="btn light" id="edit">সম্পাদনা / Edit</button></div><div class="paper" id="paper"></div></section>
+</div>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+(function(){
+const ADMIN_UID="gGs0iwpHP0W3Al37lFHqV6DZg0J2";
+const cfg=window.FIREBASE_CONFIG||{};
+const msg=t=>document.getElementById("loginMsg").textContent=t;
+const $=id=>document.getElementById(id);
+let auth=null;
+try{if(cfg.apiKey&&cfg.projectId){firebase.initializeApp(cfg);auth=firebase.auth();}else msg("Firebase configuration পাওয়া যায়নি।");}catch(e){msg("Login setup error: "+e.message);}
+$("loginBtn").onclick=async()=>{if(!auth){msg("Firebase login চালু নেই।");return;}const email=$("email").value.trim(),password=$("password").value;if(!email||!password){msg("ইমেইল ও পাসওয়ার্ড লিখুন।");return;} $("loginBtn").disabled=true;msg("লগইন হচ্ছে…");try{await auth.signInWithEmailAndPassword(email,password);msg("");}catch(e){msg("লগইন করা যায়নি। ইমেইল ও পাসওয়ার্ড যাচাই করুন।");}finally{$("loginBtn").disabled=false;}};
+$("logout").onclick=()=>auth&&auth.signOut();
+if(auth)auth.onAuthStateChanged(async user=>{
+ if(user&&user.uid===ADMIN_UID){$("loginBox").classList.add("hidden");$("privateApp").classList.remove("hidden");$("logout").classList.remove("hidden");if(!$("date").value)$("date").value=new Date().toISOString().slice(0,10);}
+ else {if(user)await auth.signOut();$("loginBox").classList.remove("hidden");$("privateApp").classList.add("hidden");$("logout").classList.add("hidden");}
+});
+$("submit").onclick=()=>{if(!$("problem").value.trim()){alert("আগে রোগীর সমস্যাটি লিখুন / Please enter the problem first");return;}const demo={demoName:"DemoCare-X (কাল্পনিক / Fictional)",demoStrength:"ডেমো পাওয়ার / Demo strength",demoFrequency:"ডেমো সময়সূচি / Demo schedule",demoTiming:"ডেমো সময় / Demo timing",demoDuration:"ডেমো মেয়াদ / Demo duration",demoInstructions:"এটি কেবল পরীক্ষামূলক নমুনা। বাস্তবে ব্যবহার করবেন না। / Sample only. Do not use in real life."};Object.keys(demo).forEach(id=>$(id).textContent=demo[id]);$("meds").scrollIntoView({behavior:"smooth"});};
+$("save").onclick=()=>{const esc=s=>String(s||"—").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));const ms=[["DemoCare-X (কাল্পনিক)","ডেমো পাওয়ার","ডেমো সময়সূচি","ডেমো সময়","ডেমো মেয়াদ","শুধু নমুনা; বাস্তবে ব্যবহার নয়"]];$("paper").innerHTML='<h1>✚ PRESCRIPTION</h1><p style="text-align:center">ডিজিটাল প্রেসক্রিপশন / Digital Prescription</p><div class="line"></div><div class="pgrid"><div><b>নাম / Name:</b> '+esc($("name").value)+'</div><div><b>বয়স / Age:</b> '+esc($("age").value)+'</div><div><b>তারিখ / Date:</b> '+esc($("date").value)+'</div><div><b>লিঙ্গ / Gender:</b> '+esc($("gender").value)+'</div><div style="grid-column:1/-1"><b>ঠিকানা / Address:</b> '+esc($("address").value)+'</div></div><div class="line"></div><b>রোগীর সমস্যা / Patient Problem</b><p>'+esc($("problem").value)+'</p><b>ওষুধ / Medicines</b><table><tr><th>ওষুধ</th><th>পাওয়ার</th><th>বার</th><th>সময়</th><th>মেয়াদ</th><th>নির্দেশনা</th></tr>'+ms.map(m=>'<tr>'+m.map(v=>'<td>'+esc(v)+'</td>').join("")+'</tr>').join("")+'</table><p><b>ডাক্তারের পরামর্শ:</b><br>'+esc($("advice").value)+'</p><p><b>ফলো-আপ:</b> '+esc($("follow").value)+'</p><div class="sign"><span>রোগীর স্বাক্ষর</span><span>চিকিৎসক: '+esc($("doctor").value)+'<br><br>স্বাক্ষর</span></div><div class="line"></div><small>কাল্পনিক ডেমো প্রেসক্রিপশন—বাস্তব চিকিৎসা বা ওষুধের নির্দেশনা নয়।</small>';$("result").classList.remove("hidden");$("result").scrollIntoView({behavior:"smooth"});};
+$("edit").onclick=()=>$("result").classList.add("hidden");
+})();
+</script>
+</body></html>
