@@ -1,7 +1,8 @@
 /* Friends Squad 2.0 — 2027 Premium Midnight Teal theme */
 :root{color-scheme:dark;--fs-bg:#07131b;--fs-panel:#10242b;--fs-panel2:#17343a;--fs-cyan:#75e2d0;--fs-teal:#20b89d;--fs-blue:#367e91;--fs-gold:#d9b66d;--fs-text:#f1f7f5;--fs-muted:#a9bfbb;--fs-line:rgba(117,226,208,.22)}
 html{scroll-behavior:smooth}
-body{background:radial-gradient(ellipse at 12% 0%,rgba(32,184,157,.14),transparent 36%),radial-gradient(ellipse at 92% 12%,rgba(217,182,109,.10),transparent 30%),linear-gradient(145deg,#050d13 0%,#0b1d25 52%,#07131b 100%)!important;color:var(--fs-text)!important}
+body{min-height:100vh;background-color:#050d13!important;background-image:radial-gradient(ellipse at 8% 8%,rgba(20,184,166,.22),transparent 28%),radial-gradient(ellipse at 92% 18%,rgba(34,211,238,.12),transparent 26%),radial-gradient(ellipse at 52% 68%,rgba(16,110,100,.13),transparent 38%),radial-gradient(circle at 18% 42%,rgba(217,182,109,.10) 0 1px,transparent 2px),radial-gradient(circle at 78% 32%,rgba(117,226,208,.10) 0 1px,transparent 2px),linear-gradient(155deg,#03090e 0%,#071820 38%,#0b2528 72%,#050d13 100%)!important;background-size:auto,auto,auto,38px 38px,52px 52px,auto;background-attachment:fixed;color:var(--fs-text)!important}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(115deg,transparent 0 47%,rgba(117,226,208,.025) 50%,transparent 53%),radial-gradient(ellipse at 50% 0%,rgba(217,182,109,.07),transparent 55%)}
 nav,.top,.brand{background:rgba(5,17,23,.92)!important;border-color:var(--fs-line)!important;backdrop-filter:blur(16px)}
 nav{box-shadow:0 8px 32px rgba(0,0,0,.28);border-bottom:1px solid rgba(217,182,109,.24)!important}
 a{color:var(--fs-cyan)}
